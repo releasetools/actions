@@ -603,12 +603,11 @@ function compareVersions(left, right) {
  * plugin both ask this, so it is answered once, here.
  *
  * `git` runs one git command in the repository and returns its exit status
- * and stdout: `(args) => ({ status, stdout })`. Nothing here spawns a process
- * itself, so the reader stays free of anything but the format.
+ * and stdout as `{ status, stdout }`.
  */
 
 function tagVersion(name) {
-  return name.startsWith('v') && !name.includes('+') ? parseVersion(name) : null;
+  return name.startsWith('v') && name.trimEnd() === name ? parseVersion(name) : null;
 }
 
 /** Trailers naming the commit a built tree came from. Workflow-Commit is on tags from before Source-Commit. */

@@ -8,6 +8,7 @@ first.
 ### Added
 
 The versions guard compares each project's manifests against releases in its declared tag namespace. Projects without a namespace in a multi-project repository use their manifests at the fork point.
+Exact release tags can include semantic version build metadata. Build metadata has no effect on version ordering.
 
 ## 0.12.1 - 2026-11-08
 

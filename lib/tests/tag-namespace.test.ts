@@ -21,6 +21,14 @@ describe('project tag prefixes', () => {
     ], 'projects')).toThrow(/overlaps/);
   });
 
+  it('accepts a nested prefix when whitespace distinguishes it from a release tag', () => {
+    const groups = projectsFrom([
+      { path: '.', manifest: 'version', tag: 'api/v{version}' },
+      { path: 'tool', manifest: 'version', tag: 'api/v1.0.0\u00a0/tools/v{version}' },
+    ], 'projects');
+    expect(projectTagPrefix(groups, 'tool')).toBe('api/v1.0.0\u00a0/tools/');
+  });
+
   it('requires a template when selecting from legacy multi-project declarations', () => {
     const groups = projects(paths);
     expect(() => projectTagPrefix(groups, paths[0]!)).toThrow(/explicit tag/);

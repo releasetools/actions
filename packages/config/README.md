@@ -29,11 +29,16 @@ name and line rather than guessed at.
 
 ```js
 const { spawnSync } = require('node:child_process');
-const { newestReleaseTag } = require('@releasetools/config');
+const { newestReleaseTag, projectTagPrefix } = require('@releasetools/config');
 
 const git = (args) => spawnSync('git', args, { encoding: 'utf8' });
 newestReleaseTag(git);
 // { tag: 'v1.5.1', commit: 'ae79f36…', skipped: [] }
+
+// With tag: '{project}/v{version}' on packages/api
+const prefix = projectTagPrefix(declared.projects, 'packages/api');
+newestReleaseTag(git, 'HEAD', prefix);
+// { tag: 'api/v1.5.1', commit: 'api/v1.5.1', skipped: [] }
 ```
 
 `newestReleaseTag` is the newest version tag whose release commit the branch
