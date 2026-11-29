@@ -3,6 +3,12 @@
 What changed in each release of the actions in this repository, newest
 first.
 
+## 0.13.0 - 2026-11-29
+
+### Added
+
+The versions guard compares each project's manifests against releases in its declared tag namespace. Projects without a namespace in a multi-project repository use their manifests at the fork point.
+
 ## 0.12.1 - 2026-11-08
 
 ### Fixed

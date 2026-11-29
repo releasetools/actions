@@ -305,7 +305,16 @@ describe('both guards, against a real repository', () => {
     expect(moved.moved).toEqual([`${path.basename(root)} 1.3.5 -> 1.3.6`]);
   });
 
-  it('reads no tag for a project in a repository that holds several', () => {
+  it('reads the selected project tag when projects release the same numeric version', () => {
+    fs.mkdirSync(path.join(root, 'plugins/other'));
+    for (const tag of ['docket/v1.2.0', 'other/v1.2.0', 'other/v9.0.0']) git('tag', tag);
+    project('1.3.0', '# docket');
+    commit('feat(docket): add a format');
+    const moved = versions({ projects: [{ ...groups[0], path: ['plugins/docket', 'plugins/other'], tag: '{project}/v{version}' }] });
+    expect(moved.moved).toEqual(['plugins/docket 1.2.0 -> 1.3.0']);
+  });
+
+  it('reads no tag for an undeclared namespace in a repository that holds several projects', () => {
     // A tag is `v<version>` and carries no prefix, so here it names the
     // repository. The plugin's baseline is its manifest at the fork point.
     write('plugins/docket/skills/docket/SKILL.md', '# skill\n\nA second line.\n');
@@ -313,7 +322,8 @@ describe('both guards, against a real repository', () => {
     commit('feat(docket): something');
     git('tag', 'v9.9.9');
 
-    const moved = versions();
+    fs.mkdirSync(path.join(root, 'plugins/other'));
+    const moved = versions({ projects: [{ ...groups[0], path: ['plugins/docket', 'plugins/other'] }] });
 
     expect(moved.failures).toEqual([]);
     expect(moved.moved).toEqual(['plugins/docket 0.1.0 -> 0.2.0']);

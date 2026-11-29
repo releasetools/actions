@@ -3,6 +3,12 @@
 Newest first. Each version here is one npm published: `0.2.0` was written and
 never dispatched, so what it described shipped in `0.3.0`.
 
+## 0.9.0 - 2026-11-29
+
+### Added
+
+Project groups accept a release tag template. Release tools can select a project’s tag prefix and read its newest release. The reader validates the repository’s tagging policy and its publication trigger.
+
 ## 0.8.0 - 2026-11-05
 
 ### Added

@@ -38,7 +38,7 @@ export function resolveProjects(root: string, groups: readonly ProjectGroup[]): 
       if (/[*?[\]{}]|[!+@]\(/.test(name)) {
         throw new UsageError(`project path ${name} must name a directory; patterns are not allowed`);
       }
-      const cleaned = normalise(name);
+      const cleaned = path.posix.normalize(normalise(name));
       const relative = cleaned === '.' ? '' : cleaned;
       const directory = relative === '' ? root : path.join(root, relative);
       if (!isDirectory(directory)) {

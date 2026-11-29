@@ -1,7 +1,8 @@
+import { projectTagPrefixes } from '../../packages/config/releasetools-config';
 import { type Change, changesIn, newestReleaseTag, requiredIncrement } from '../../lib/src/changes';
 import type { ProjectGroup } from '../../lib/src/config';
 import { type Git, spawnGit } from '../../lib/src/git';
-import { type Project, UsageError, readInside, rootOf, scan, within } from '../../lib/src/scan';
+import { UsageError, readInside, rootOf, scan, within } from '../../lib/src/scan';
 import type { GuardOptions } from '../../lib/src/settings';
 import { type Part, type Semver, compare, followsPrerelease, format, increment, parse } from '../../lib/src/semver';
 import { versionFrom } from '../../lib/src/version';
@@ -33,6 +34,7 @@ export function guardVersions(options: GuardOptions): Result {
   const root = rootOf(options.root);
   const { against, found, failures: scanned } = scan({ ...options, git });
 
+  const prefixes = projectTagPrefixes(options.projects);
   const moved: string[] = [];
   const failures: Failure[] = scanned.map((failure) => ({ ...failure }));
   // A repository that excepts bump-from-type has not agreed that a type says
@@ -66,7 +68,7 @@ export function guardVersions(options: GuardOptions): Result {
       continue;
     }
 
-    const baseline = baselineOf(git, root, against, project, manifests);
+    const baseline = baselineOf(git, root, against, prefixes.get(project.path), manifests);
     if (baseline === null) {
       moved.push(`${project.label} is new, at ${format(declared.version)}`);
       continue;
@@ -129,22 +131,17 @@ function reason(changes: readonly Change[], part: Part): string {
  * through the commit its Source-Commit trailer names. Where no tag leads back
  * here, because the repository tags nothing or the checkout fetched no tags,
  * the baseline is what the manifest said at the fork point.
- *
- * Only the repository itself has a tag to read. A tag is `v<version>` and
- * carries no prefix, so a project under a subdirectory is not what one names
- * however few of them there are, and its manifest at the fork point is the
- * only thing that answers for it.
  */
 function baselineOf(
   git: Git,
   root: string,
   against: string,
-  project: Project,
+  prefix: string | undefined,
   manifests: readonly string[],
 ): Semver | null {
-  if (project.path === '') {
-    const tag = newestReleaseTag(git, root);
-    const parsed = tag === null ? null : parse(tag);
+  if (prefix !== undefined) {
+    const tag = newestReleaseTag(git, root, prefix);
+    const parsed = tag === null ? null : parse(tag.slice(prefix.length));
     if (parsed !== null) {
       return parsed;
     }
