@@ -123,6 +123,6 @@ export function breakingWithoutFooter(git: Git, root: string, sha: string): bool
  * @releasetools/config, which the release-notes plugin carries too, so the
  * guard and the notes cannot disagree about where the last release was.
  */
-export function newestReleaseTag(git: Git, root: string): string | null {
-  return previousRelease((args) => git(root, args))?.tag ?? null;
+export function newestReleaseTag(git: Git, root: string, prefix: string): string | null {
+  return previousRelease((args) => git(root, args), 'HEAD', prefix)?.tag ?? null;
 }

@@ -8,6 +8,7 @@ export interface ProjectGroup {
   changelog?: string;
   /** The command that sets this project's version, with `{version}` in it. */
   bump?: string;
+  tag?: string;
 }
 
 /** What starts a release's publish workflow: pushing the tag, or dispatching the workflow. */
@@ -25,6 +26,8 @@ export interface Release {
   publish?: string;
   /** What starts `publish`, in the order a release tool tries it. Absent means tag. */
   trigger?: Trigger[];
+  /** Absent means manual. */
+  tagging?: 'after-merge' | 'manual' | 'workflow';
   /** A URL that answers 404 for a version not yet released. */
   registry?: string;
 }
@@ -49,6 +52,10 @@ export class ConfigError extends Error {}
 export function parseYaml(text: string, where?: string): unknown;
 export function settingsFrom(text: string, where?: string): Declared;
 export function projectsFrom(value: unknown, where: string): ProjectGroup[];
+
+/** Projects with a declared or default namespace, indexed by normalized directory. */
+export function projectTagPrefixes(groups: readonly ProjectGroup[]): Map<string, string>;
+export function projectTagPrefix(groups: readonly ProjectGroup[], path: string): string;
 
 /** A semantic version. */
 export interface Semver {
@@ -80,4 +87,4 @@ export function sourceCommitIn(message: string): string | null;
 /** The commit a tag's release was cut from, where `head` contains it, or null. */
 export function releaseCommitOf(git: RunGit, tag: string, head?: string): string | null;
 /** The newest version tag whose release commit `head` contains; null with no version tag at all. */
-export function newestReleaseTag(git: RunGit, head?: string): PreviousRelease | null;
+export function newestReleaseTag(git: RunGit, head?: string, prefix?: string): PreviousRelease | null;

@@ -80,6 +80,22 @@ describe('newestReleaseTag', () => {
     expect(newestReleaseTag(repo.run)).toBeNull();
   });
 
+  it('ignores a Git tag with whitespace after the version', () => {
+    const repo = repository();
+    repo.commit('released');
+    repo.git('tag', 'api/v1.0.0');
+    repo.git('tag', 'api/v9.0.0\u00a0');
+    expect(newestReleaseTag(repo.run, 'HEAD', 'api/')?.tag).toBe('api/v1.0.0');
+  });
+
+  it('reads exact release tags that include build metadata', () => {
+    const repo = repository();
+    repo.commit('released');
+    repo.git('tag', 'api/v1.0.0');
+    repo.git('tag', 'api/v2.0.0+build.1');
+    expect(newestReleaseTag(repo.run, 'HEAD', 'api/')?.tag).toBe('api/v2.0.0+build.1');
+  });
+
   it('takes a tag the branch holds, and passes over a floating major', () => {
     const repo = repository();
     repo.commit('released');
