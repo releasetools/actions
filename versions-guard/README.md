@@ -53,14 +53,12 @@ Version not bumped
 
 ## What it compares against
 
-The newest tag reachable from the commit, which is what `git describe`
-answers, not the newest tag by date. A `1.2.3` backported yesterday onto a
-release branch is not an ancestor of this commit, so it is another line's
-release and never the baseline here. On that branch it is.
+The guard reads the highest semantic version in the project's tag namespace whose release commit the checkout
+contains. A built-tree tag can identify that commit through its source trailer. A single project uses
+`v<version>`. Multiple projects can each declare a `tag` template such as `{project}/v{version}`.
 
-Where no such tag is reachable, the baseline is what the manifest said at the
-fork point. A repository that tags nothing, or that tags a published tree
-outside its own history, is judged that way throughout.
+When the project has no declared namespace in a multi-project repository, or no matching release is reachable,
+the guard reads its manifests at the fork point.
 
 ## Configuration
 
