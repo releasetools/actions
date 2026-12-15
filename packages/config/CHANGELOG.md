@@ -3,6 +3,16 @@
 Newest first. Each version here is one npm published: `0.2.0` was written and
 never dispatched, so what it described shipped in `0.3.0`.
 
+## 0.10.0 - 2026-12-15
+
+### Added
+
+`releaseTagBy(toolfile, release)` returns `release_tag_by` from the `[releasetools]` table of a repository's root `.toolfile`: `user`, `github`, `ci`, or null where it is unset. It refuses any other value, `user` with a `dispatch` trigger, and `github` or `ci` without `release.publish`. The caller parses the file; the package still has no dependencies.
+
+### Changed
+
+`settingsFrom` refuses a `.releasetools.yaml` that declares `release.tagging`, and its error names `release_tag_by`. `manual` and `after-merge` become `release_tag_by = "user"`; `workflow` becomes `"github"` or `"ci"`.
+
 ## 0.9.0 - 2026-11-29
 
 ### Added

@@ -3,6 +3,12 @@
 What changed in each release of the actions in this repository, newest
 first.
 
+## 0.14.0 - 2026-12-15
+
+### Changed
+
+The guards and `publish-tree` refuse a `.releasetools.yaml` that declares `release.tagging`. Release tagging moved to `release_tag_by` in the `[releasetools]` table of the repository's `.toolfile`.
+
 ## 0.13.0 - 2026-11-29
 
 ### Added

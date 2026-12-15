@@ -26,8 +26,6 @@ export interface Release {
   publish?: string;
   /** What starts `publish`, in the order a release tool tries it. Absent means tag. */
   trigger?: Trigger[];
-  /** Absent means manual. */
-  tagging?: 'after-merge' | 'manual' | 'workflow';
   /** A URL that answers 404 for a version not yet released. */
   registry?: string;
 }
@@ -52,6 +50,19 @@ export class ConfigError extends Error {}
 export function parseYaml(text: string, where?: string): unknown;
 export function settingsFrom(text: string, where?: string): Declared;
 export function projectsFrom(value: unknown, where: string): ProjectGroup[];
+
+/** Who may create a release tag: the user's machine, a GitHub workflow, or a CI job after the merge. */
+export type ReleaseTagBy = 'user' | 'github' | 'ci';
+
+/**
+ * `release_tag_by` from the `[releasetools]` table of the repository's root `.toolfile`, as a toolfile reader
+ * parsed it, checked against the release settings. Null where the file or the key is absent.
+ */
+export function releaseTagBy(
+  toolfile: Record<string, unknown> | null,
+  release?: Release,
+  where?: string,
+): ReleaseTagBy | null;
 
 /** Projects with a declared or default namespace, indexed by normalized directory. */
 export function projectTagPrefixes(groups: readonly ProjectGroup[]): Map<string, string>;
