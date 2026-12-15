@@ -51,6 +51,28 @@ first case and a full SHA in the second. Newer tags that lead back to nothing
 on this branch are listed in `skipped`; where version tags exist and none leads
 back, `tag` is null. With no version tag at all it returns null.
 
+## Who creates the release tag
+
+`release_tag_by` lives in the `[releasetools]` table of the repository's root
+`.toolfile`, not in `.releasetools.yaml`. Parse that file with a
+[toolfile](https://github.com/toolfile/toolfile) reader at the commit you pin,
+and check it against the release settings:
+
+```js
+const { parse } = require('@toolfile/toolfile');
+const { releaseTagBy, settingsFrom } = require('@releasetools/config');
+
+const declared = settingsFrom(fs.readFileSync('.releasetools.yaml', 'utf8'));
+releaseTagBy(parse(fs.readFileSync('.toolfile', 'utf8'), '.toolfile'), declared.release);
+// 'user', 'github', 'ci', or null where it is unset
+```
+
+It refuses any other value, `user` where `release.trigger` includes
+`dispatch`, and `github` or `ci` without `release.publish`. `settingsFrom`
+refuses `release.tagging`, which this key replaces. The
+[conventions](https://github.com/releasetools/conventions/blob/main/FORMAT.md#release-tagging)
+say what each value allows.
+
 ## Adopt the conventions
 
 Run this from a Git working tree:
