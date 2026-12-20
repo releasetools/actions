@@ -3,6 +3,14 @@
   "extends": [
     "github>MihaiBojin/renovate",
     "github>MihaiBojin/renovate:group-github-actions",
-    "github>MihaiBojin/renovate:lock-file-maintenance"
+    "github>MihaiBojin/renovate:lock-file-maintenance",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "packageRules": [
+    {
+      "description": "Every action ships what the lock file resolves, undici included, so the weekly lock refresh waits for review instead of merging on its own",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "automerge": false
+    }
   ]
 }
