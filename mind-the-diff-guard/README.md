@@ -24,6 +24,16 @@ request that breaks.
   if: github.event_name == 'pull_request'
 ```
 
+The guard reads the title, the description and the labels from the event that
+started the run. Start the workflow on `edited`, `labeled` and `unlabeled` as
+well as the default types, so that a changed title or a new label gets a run:
+
+```yaml
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+```
+
 ## What it asks
 
 | The pull request | The guard |
@@ -106,7 +116,8 @@ This checks one convention, `mind-the-diff`. Naming it under
 
 ## Turning it off for one pull request
 
-Label it `do-not-mind-the-diff`.
+Label it `do-not-mind-the-diff`. Re-running an earlier job replays its event, which
+carries the labels the pull request had then.
 
 ## License
 
