@@ -3,6 +3,10 @@
 What changed in each release of the actions in this repository, newest
 first.
 
+## 0.16.1 - 2026-12-22
+
+`mind-the-diff-guard` skips `.releasetools/mind-the-diff/README.md`. You can include examples in the guide without counting them as upgrade entries.
+
 ## 0.16.0 - 2026-12-22
 
 ### Changed

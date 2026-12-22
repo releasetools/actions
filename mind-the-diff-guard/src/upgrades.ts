@@ -133,6 +133,8 @@ function breakingMark(
   return change === undefined ? null : `Commit ${change.sha.slice(0, 7)} (${change.subject})`;
 }
 
+const isUpgradeFile = (name: string): boolean => name.endsWith('.md') && name !== 'README.md';
+
 /** The upgrade files a project holds now, repository-relative, in name order. */
 function upgradeFilesIn(root: string, dir: string): Array<UpgradeFile & { file: string }> {
   let names: string[];
@@ -145,7 +147,7 @@ function upgradeFilesIn(root: string, dir: string): Array<UpgradeFile & { file: 
     return [];
   }
   const files: Array<UpgradeFile & { file: string }> = [];
-  for (const name of names.filter((one) => one.endsWith('.md')).sort()) {
+  for (const name of names.filter(isUpgradeFile).sort()) {
     const text = readInside(root, `${dir}/${name}`);
     if (text !== null) {
       files.push({ file: `${dir}/${name}`, ...parseUpgradeFile(text) });
@@ -161,7 +163,7 @@ function idsAt(git: Git, root: string, ref: string, dir: string): Set<string> {
   if (listed.status !== 0) {
     return ids;
   }
-  for (const name of lines(listed.stdout).filter((one) => one.endsWith('.md'))) {
+  for (const name of lines(listed.stdout).filter(isUpgradeFile)) {
     const shown = git(root, ['show', `${ref}:${dir}/${name}`]);
     if (shown.status === 0) {
       for (const { id } of parseUpgradeFile(shown.stdout).entries) {
