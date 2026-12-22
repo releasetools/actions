@@ -103,7 +103,7 @@ This checks one convention, `mind-the-diff`. Naming it under
 
 ## Turning it off for one pull request
 
-Label it `skip-mind-the-diff-guard`.
+Label it `do-not-mind-the-diff`.
 
 ## License
 

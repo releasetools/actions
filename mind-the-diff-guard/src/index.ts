@@ -5,7 +5,7 @@ import { ABSENT } from '../../lib/src/settings';
 import { skipRequested } from '../../lib/src/skip';
 import { guardUpgrades } from './upgrades';
 
-const SKIP_LABEL = 'skip-mind-the-diff-guard';
+const SKIP_LABEL = 'do-not-mind-the-diff';
 
 export function run(): void {
   try {
