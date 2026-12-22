@@ -1,0 +1,25 @@
+name: 'Mind the diff guard'
+description: >-
+  Fail a pull request that is marked breaking and adds no upgrade entry,
+  and one that leaves an upgrade file malformed. A project keeps one
+  upgrade file a version under .releasetools/mind-the-diff, and an agent
+  reads them to heal what a release breaks.
+author: 'releasetools'
+branding:
+  icon: 'life-buoy'
+  color: 'blue'
+
+inputs:
+  base:
+    description: >-
+      Ref the working tree is compared against. On a pull request it is read
+      from the event and nothing needs setting; anywhere else, name one. The
+      comparison is taken from where the branch forked, so the checkout needs
+      history reaching it: fetch-depth: 0. Everything else the guard knows,
+      it reads from .releasetools.yaml at the repository root.
+    required: false
+    default: ''
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'

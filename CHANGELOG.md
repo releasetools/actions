@@ -3,6 +3,12 @@
 What changed in each release of the actions in this repository, newest
 first.
 
+## 0.15.0 - 2026-12-22
+
+### Added
+
+`mind-the-diff-guard` fails a pull request that is marked breaking and adds no upgrade entry under `.releasetools/mind-the-diff`. It also fails a changed upgrade file that breaks a shape rule of the format. On a pull request the mark is a `!` before the colon in the title, or a `BREAKING CHANGE:` footer in the description. On a run with no pull request the guard reads the same marks from the commits since `base`. Label a pull request `skip-mind-the-diff-guard` to skip the check, or name `mind-the-diff` under `conventions.except` to turn it off for the repository.
+
 ## 0.14.0 - 2026-12-15
 
 ### Changed

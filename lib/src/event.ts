@@ -4,6 +4,8 @@ import * as fs from 'node:fs';
 export interface PullRequest {
   labels?: unknown;
   base?: { sha?: unknown };
+  title?: unknown;
+  body?: unknown;
 }
 
 /**
@@ -32,4 +34,16 @@ export function pullRequest(): PullRequest | undefined {
 export function baseSha(): string | undefined {
   const sha = pullRequest()?.base?.sha;
   return typeof sha === 'string' && sha.trim() !== '' ? sha : undefined;
+}
+
+/** What the pull request says it is, or undefined outside one. A squash merge lands these words. */
+export function described(): { title: string; body: string } | undefined {
+  const found = pullRequest();
+  if (found === undefined) {
+    return undefined;
+  }
+  return {
+    title: typeof found.title === 'string' ? found.title : '',
+    body: typeof found.body === 'string' ? found.body : '',
+  };
 }

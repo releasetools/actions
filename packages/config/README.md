@@ -51,6 +51,26 @@ first case and a full SHA in the second. Newer tags that lead back to nothing
 on this branch are listed in `skipped`; where version tags exist and none leads
 back, `tag` is null. With no version tag at all it returns null.
 
+## Upgrade files
+
+A project keeps one
+[upgrade file](https://github.com/releasetools/conventions/blob/main/FORMAT.md#upgrade-files)
+a version under `.releasetools/mind-the-diff`. This reads one and lists each
+shape rule of the format that it breaks:
+
+```js
+const { parseUpgradeFile, problemsIn } = require('@releasetools/config/upgrade-file');
+
+const file = parseUpgradeFile(fs.readFileSync('.releasetools/mind-the-diff/2.0.0.md', 'utf8'));
+// { title: '2.0.0', entries: [{ id: 'settings-key-renamed', summary: '…', sections: ['Where', 'Detect', 'Change', 'Verify'] }] }
+problemsIn('2.0.0.md', file);
+// []
+```
+
+`repeatedIds(files)` lists each id that a later file repeats from an earlier
+one, since an id is unique among a project's files. `upgrade-file.js` requires
+no other file, so a plugin can carry it as it carries `releasetools-config.js`.
+
 ## Who creates the release tag
 
 `release_tag_by` lives in the `[releasetools]` table of the repository's root

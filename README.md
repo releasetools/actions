@@ -91,10 +91,29 @@ that names no changelog owes none.
 
 See the [`changelog-guard` guide](changelog-guard/).
 
+### `mind-the-diff-guard`
+
+Fail a pull request that is marked breaking and adds no upgrade entry. A
+project keeps one upgrade file a version under `.releasetools/mind-the-diff`,
+and an agent reads them to find what a release breaks for one person and to
+heal it. The guard also fails a changed upgrade file that breaks a shape rule
+of the format.
+
+```yaml
+- uses: actions/checkout@v6
+  with:
+    fetch-depth: 0
+
+- uses: releasetools/actions/mind-the-diff-guard@v0
+  if: github.event_name == 'pull_request'
+```
+
+See the [`mind-the-diff-guard` guide](mind-the-diff-guard/).
+
 ### What a guard reads
 
-Both read `.releasetools.yaml` at the repository root, the same file every
-releasetools tool reads. A repository that keeps no such file gets a warning
+These three guards read `.releasetools.yaml` at the repository root, the same
+file every releasetools tool reads. A repository that keeps no such file gets a warning
 and no check: a guessed project would be reported on as though somebody had
 asked for it.
 

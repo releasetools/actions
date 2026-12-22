@@ -90,7 +90,13 @@ describe('the published config CLI', () => {
     expect(metadata.main).toBe('./releasetools-config.js');
     expect(metadata.exports).toEqual({
       '.': { types: './releasetools-config.d.ts', default: './releasetools-config.js' },
+      './upgrade-file': { types: './upgrade-file.d.ts', default: './upgrade-file.js' },
     });
+    const upgrades = requirePackage('@releasetools/config/upgrade-file');
+    expect(upgrades.problemsIn('1.0.0.md', upgrades.parseUpgradeFile('# 1.0.1\n'))).toEqual([
+      "the title is '# 1.0.1', and must be '# 1.0.0'",
+      "has no entry: each breaking change opens one with '## <id>'",
+    ]);
   });
 
   it('writes at the git root when invoked in a subdirectory', () => {
