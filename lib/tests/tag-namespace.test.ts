@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { projectTagPrefix, projectsFrom, releaseTagBy, settingsFrom } from '../../packages/config/releasetools-config';
+import { projectTagPrefix, projectsFrom, settingsFrom } from '../../packages/config/releasetools-config';
 
 const paths = ['plugins/a', 'plugins/b'];
 function projects(path: string[], tag?: string) {
@@ -49,31 +49,28 @@ describe('project tag prefixes', () => {
 
 describe('release_tag_by', () => {
   const release = (text: string) => settingsFrom('release:\n' + text).release;
-  const toolfile = (value: unknown) => ({ releasetools: { release_tag_by: value } });
 
-  it('is null where the toolfile, its table or the key is absent', () => {
-    expect(releaseTagBy(null)).toBeNull();
-    expect(releaseTagBy({ dialogue: { decisions: true } })).toBeNull();
-    expect(releaseTagBy({ releasetools: {} })).toBeNull();
+  it('is absent where the file says nothing', () => {
+    expect(release('  trigger: tag')).not.toHaveProperty('release_tag_by');
   });
 
   it('accepts each owner with the release settings it needs', () => {
-    expect(releaseTagBy(toolfile('user'), release('  trigger: tag'))).toBe('user');
-    expect(releaseTagBy(toolfile('user'))).toBe('user');
-    expect(releaseTagBy(toolfile('github'), release('  publish: ship.yml\n  trigger: dispatch'))).toBe('github');
-    expect(releaseTagBy(toolfile('ci'), release('  publish: ship.yml'))).toBe('ci');
+    expect(release('  release_tag_by: user\n  trigger: tag').release_tag_by).toBe('user');
+    expect(release('  release_tag_by: user').release_tag_by).toBe('user');
+    expect(release('  release_tag_by: github\n  publish: ship.yml\n  trigger: dispatch').release_tag_by).toBe('github');
+    expect(release('  release_tag_by: ci\n  publish: ship.yml').release_tag_by).toBe('ci');
   });
 
   it.each([
-    [toolfile('manual'), {}, /user, github or ci/],
-    [toolfile('after-merge'), {}, /user, github or ci/],
-    [toolfile(true), {}, /user, github or ci/],
-    [{ releasetools: 'user' }, {}, /must be a table/],
-    [toolfile('user'), release('  publish: ship.yml\n  trigger: [tag, dispatch]'), /tag alone/],
-    [toolfile('github'), {}, /release.publish/],
-    [toolfile('ci'), release('  trigger: tag'), /release.publish/],
-  ] as [Record<string, unknown>, object, RegExp][])('refuses %j with %j', (file, settings, message) => {
-    expect(() => releaseTagBy(file, settings)).toThrow(message);
+    ['manual', /user, github or ci/],
+    ['after-merge', /user, github or ci/],
+    ['true', /user, github or ci/],
+    ['[user]', /user, github or ci/],
+    ['user\n  publish: ship.yml\n  trigger: [tag, dispatch]', /tag alone/],
+    ['github', /release publish/],
+    ['ci\n  trigger: tag', /release publish/],
+  ] as [string, RegExp][])('refuses %j', (value, message) => {
+    expect(() => release('  release_tag_by: ' + value)).toThrow(message);
   });
 
   it.each(['manual', 'after-merge', 'workflow\n  publish: ship.yml'])('refuses release.tagging: %s', (value) => {

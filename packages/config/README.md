@@ -73,23 +73,19 @@ no other file, so a plugin can carry it as it carries `releasetools-config.js`.
 
 ## Who creates the release tag
 
-`release_tag_by` lives in the `[releasetools]` table of the repository's root
-`.toolfile`, not in `.releasetools.yaml`. Parse that file with a
-[toolfile](https://github.com/toolfile/toolfile) reader at the commit you pin,
-and check it against the release settings:
+`release_tag_by`, under `release` in `.releasetools.yaml`, says who creates a
+release tag. Read the file at the commit you pin:
 
 ```js
-const { parse } = require('@toolfile/toolfile');
-const { releaseTagBy, settingsFrom } = require('@releasetools/config');
+const { settingsFrom } = require('@releasetools/config');
 
-const declared = settingsFrom(fs.readFileSync('.releasetools.yaml', 'utf8'));
-releaseTagBy(parse(fs.readFileSync('.toolfile', 'utf8'), '.toolfile'), declared.release);
-// 'user', 'github', 'ci', or null where it is unset
+settingsFrom(fs.readFileSync('.releasetools.yaml', 'utf8')).release.release_tag_by;
+// 'user', 'github', 'ci', or undefined where it is unset
 ```
 
-It refuses any other value, `user` where `release.trigger` includes
-`dispatch`, and `github` or `ci` without `release.publish`. `settingsFrom`
-refuses `release.tagging`, which this key replaces. The
+`settingsFrom` refuses any other value, `user` where `release.trigger` includes
+`dispatch`, and `github` or `ci` without `release.publish`. It also refuses
+`release.tagging`. The
 [conventions](https://github.com/releasetools/conventions/blob/main/FORMAT.md#release-tagging)
 say what each value allows.
 

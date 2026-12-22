@@ -3,6 +3,16 @@
 Newest first. Each version here is one npm published: `0.2.0` was written and
 never dispatched, so what it described shipped in `0.3.0`.
 
+## 0.12.0 - 2026-12-22
+
+### Added
+
+`settingsFrom` returns `release.release_tag_by` (`user`, `github` or `ci`) from `.releasetools.yaml`. It refuses any other value, `user` with a `dispatch` trigger, and `github` or `ci` without `release.publish`.
+
+### Removed
+
+`releaseTagBy(toolfile, release)`. Move `release_tag_by` from the `[releasetools]` table of `.toolfile` to `release:` in `.releasetools.yaml`, and read it from what `settingsFrom` returns.
+
 ## 0.11.0 - 2026-12-22
 
 ### Added
