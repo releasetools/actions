@@ -3,6 +3,12 @@
 What changed in each release of the actions in this repository, newest
 first.
 
+## 0.16.0 - 2026-12-22
+
+### Changed
+
+The label that skips `mind-the-diff-guard` on one pull request is `do-not-mind-the-diff`. Release 0.15.0 read `skip-mind-the-diff-guard`, which this release ignores.
+
 ## 0.15.0 - 2026-12-22
 
 ### Added
