@@ -86,6 +86,7 @@ ignore-files:
   - CHANGELOG.md
   - README.md
   - LICENSE
+  - ".releasetools/mind-the-diff/**"
 
 # Match those patterns exactly rather than ignoring case.
 case-sensitive: false
