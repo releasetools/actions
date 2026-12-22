@@ -71,6 +71,19 @@ describe('the upgrade file guard, against a real repository', () => {
     expect(guard()).toEqual({ recorded: [], failures: [] });
   });
 
+  it('ignores README examples on both sides of the change', () => {
+    write(`${DIR}/README.md`, '# Upgrade guide\n\n## run-renamed\n');
+    commit('docs: explain how to fix an upgrade failure');
+    expect(guard()).toEqual({ recorded: [], failures: [] });
+    expect(guard({}, { title: 'feat!: rename run', body: '' }).failures[0]!.message)
+      .toContain('adds no upgrade entry');
+
+    base = git('rev-parse', 'HEAD').trim();
+    write(`${DIR}/unreleased.md`, `# Unreleased\n\n${ENTRY('run-renamed')}`);
+    commit('feat!: rename run');
+    expect(guard().failures).toEqual([]);
+  });
+
   describe('a breaking change with no entry', () => {
     it('fails on a ! in a commit subject, and names the commit and the directory', () => {
       write('src/main.js', 'start();\n');

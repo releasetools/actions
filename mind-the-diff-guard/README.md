@@ -50,6 +50,9 @@ that renames `unreleased.md` to `<version>.md` adds none and owes none. The
 entry goes in `unreleased.md`, or in the file for the version the change
 claims.
 
+The guard skips `.releasetools/mind-the-diff/README.md`. Use it to guide users
+through an upgrade failure. Put each fix in the file for its release.
+
 ## The shape of an upgrade file
 
 The guard checks each upgrade file the pull request changes against the
