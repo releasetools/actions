@@ -1,18 +1,24 @@
 {
   "name": "@releasetools/config",
-  "version": "0.10.0",
-  "description": "Reads .releasetools.yaml and writes starter configuration with config adopt.",
+  "version": "0.11.0",
+  "description": "Reads .releasetools.yaml and upgrade files, and writes starter configuration with config adopt.",
   "license": "Apache-2.0",
   "main": "./releasetools-config.js",
   "exports": {
     ".": {
       "types": "./releasetools-config.d.ts",
       "default": "./releasetools-config.js"
+    },
+    "./upgrade-file": {
+      "types": "./upgrade-file.d.ts",
+      "default": "./upgrade-file.js"
     }
   },
   "files": [
     "releasetools-config.js",
     "releasetools-config.d.ts",
+    "upgrade-file.js",
+    "upgrade-file.d.ts",
     "CHANGELOG.md",
     "cli.js",
     "version.js",
