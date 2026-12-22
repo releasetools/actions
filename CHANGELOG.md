@@ -3,7 +3,7 @@
 What changed in each release of the actions in this repository, newest
 first.
 
-## 0.15.1 - 2026-12-22
+## 0.16.0 - 2026-12-22
 
 ### Changed
 
