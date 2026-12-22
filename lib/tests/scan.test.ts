@@ -208,6 +208,12 @@ describe('what counts as material', () => {
     expect(material(['docs/deep/README.md'])).toBe(false);
   });
 
+  it('ignores an upgrade file by default, in the root project and in a nested one', () => {
+    expect(material(['.releasetools/mind-the-diff/0.7.0.md'])).toBe(false);
+    expect(material(['plugins/a/.releasetools/mind-the-diff/unreleased.md'])).toBe(false);
+    expect(material(['xreleasetools/mind-the-diff/0.7.0.md'])).toBe(true);
+  });
+
   it('ignores case by default, so ReadMe.md is README.md', () => {
     expect(material(['ReadMe.md'])).toBe(false);
   });
