@@ -37,6 +37,12 @@ A pull request is marked breaking by a `!` before the colon in its title, or
 by a `BREAKING CHANGE:` footer in its description. A squash merge lands those
 words as the commit. Either mark on a commit of the branch counts too.
 
+The marks are read as [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/),
+the way [`versions-guard`](../versions-guard/) reads them. A title with no
+type marks nothing, whatever the description says. Under a title with a type,
+every line of the description that starts with `BREAKING CHANGE:` counts,
+including one inside a fenced block.
+
 An entry is added when the project's upgrade files hold an `## <id>` that they
 did not hold where the branch forked. A rename keeps every id, so a release
 that renames `unreleased.md` to `<version>.md` adds none and owes none. The
@@ -85,6 +91,7 @@ This checks one convention, `mind-the-diff`. Naming it under
   diff.
 - An entry in the wrong file. An entry added to the file of a released version
   satisfies the guard.
+- A renamed id. An entry whose id changed counts as a new entry.
 - The project a break belongs to. In a repository with several projects, one
   new entry in any project the pull request changes satisfies the guard.
 - A false entry. The guard runs neither `Detect` nor `Change`.

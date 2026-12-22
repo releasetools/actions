@@ -228,6 +228,13 @@ describe('the upgrade file guard, against a real repository', () => {
       expect(guard()).toEqual({ recorded: [], failures: [] });
     });
 
+    it('reads past a directory named like an upgrade file', () => {
+      write(`${DIR}/2.0.0.md/notes.txt`, 'x\n');
+      commit('docs: keep notes');
+
+      expect(guard()).toEqual({ recorded: [], failures: [] });
+    });
+
     it('passes a release that renames unreleased.md and sets its title', () => {
       git('switch', '--quiet', 'main');
       write(`${DIR}/unreleased.md`, `# Unreleased\n\n${ENTRY('flag-removed')}`);

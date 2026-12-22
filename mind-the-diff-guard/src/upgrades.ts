@@ -133,7 +133,10 @@ function breakingMark(
 function upgradeFilesIn(root: string, dir: string): Array<UpgradeFile & { file: string }> {
   let names: string[];
   try {
-    names = fs.readdirSync(path.join(root, dir));
+    names = fs
+      .readdirSync(path.join(root, dir), { withFileTypes: true })
+      .filter((one) => !one.isDirectory())
+      .map((one) => one.name);
   } catch {
     return [];
   }
