@@ -17,7 +17,7 @@ export type { Git, Project };
  * each keeps its version are declared, never guessed.
  */
 export const DEFAULTS = {
-  ignoreFiles: ['CHANGELOG.md', 'README.md', 'LICENSE'],
+  ignoreFiles: ['CHANGELOG.md', 'README.md', 'LICENSE', '.releasetools/mind-the-diff/**'],
 } as const;
 
 export interface ScanOptions {

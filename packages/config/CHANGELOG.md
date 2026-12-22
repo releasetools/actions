@@ -9,6 +9,10 @@ never dispatched, so what it described shipped in `0.3.0`.
 
 `@releasetools/config/upgrade-file` reads an upgrade file, which records what one release of a project breaks under `.releasetools/mind-the-diff`. `parseUpgradeFile(text)` returns the title and each entry's id, first paragraph and sections. `problemsIn(name, file)` lists each shape rule of the format that the file breaks, and `repeatedIds(files)` lists each id that two files share. `upgrade-file.js` requires no other file, so a plugin can carry it as it carries `releasetools-config.js`.
 
+### Changed
+
+`IGNORED`, the default list of files whose edits do not count as a project changing, also holds `.releasetools/mind-the-diff/**`.
+
 ## 0.10.0 - 2026-12-15
 
 ### Added
