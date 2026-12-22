@@ -3,6 +3,12 @@
 What changed in each release of the actions in this repository, newest
 first.
 
+## 0.17.0 - 2026-12-22
+
+### Added
+
+The guards and `publish-tree` check `release_tag_by` under `release:` in `.releasetools.yaml`. They refuse a value other than `user`, `github` or `ci`, and one that the release's `trigger` or `publish` contradicts.
+
 ## 0.16.1 - 2026-12-22
 
 `mind-the-diff-guard` skips `.releasetools/mind-the-diff/README.md`. You can include examples in the guide without counting them as upgrade entries.
