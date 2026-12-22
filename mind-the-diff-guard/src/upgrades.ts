@@ -39,10 +39,12 @@ const FORMAT = 'https://github.com/releasetools/conventions/blob/main/FORMAT.md#
  * Written later, from the diff, it loses what only the author knew, so the
  * entry belongs to the change that breaks.
  *
- * A change is breaking when the pull request's title or description says so,
- * or a commit on the branch does. "Adds an entry" means an id the project's
- * upgrade files did not hold at the fork point, so a release that renames
- * unreleased.md adds none and breaks nothing.
+ * On a pull request the title and the description say whether the change is
+ * breaking, because a squash merge lands those words. A branch can still carry
+ * a breaking commit that its parent already landed, so its commits are read
+ * only on a run with no pull request. "Adds an entry" means an id the
+ * project's upgrade files did not hold at the fork point, so a release that
+ * renames unreleased.md adds none and breaks nothing.
  */
 export function guardUpgrades(
   options: GuardOptions,
@@ -122,8 +124,10 @@ function breakingMark(
   against: string,
   described: { title: string; body: string } | undefined,
 ): string | null {
-  if (described !== undefined && readSubject('', described.title, described.body).breaking) {
-    return "The pull request's title or description";
+  if (described !== undefined) {
+    return readSubject('', described.title, described.body).breaking
+      ? "The pull request's title or description"
+      : null;
   }
   const change = changesIn(git, root, `${against}..HEAD`, '.').find((one) => one.breaking);
   return change === undefined ? null : `Commit ${change.sha.slice(0, 7)} (${change.subject})`;

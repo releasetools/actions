@@ -249,6 +249,38 @@ describe('the upgrade file guard, against a real repository', () => {
     });
   });
 
+  describe('on a pull request', () => {
+    it('reads the title, and leaves a mark on a commit of the branch alone', () => {
+      write('src/main.js', 'start();\n');
+      commit('feat!: rename run to start');
+
+      expect(guard({}, { title: 'feat: rename run to start', body: '' })).toEqual({
+        recorded: [],
+        failures: [],
+      });
+    });
+
+    it('passes a stacked branch that still carries the breaking commit its parent landed', () => {
+      git('switch', '--quiet', '--create', 'parent');
+      write('src/main.js', 'start();\n');
+      write(`${DIR}/unreleased.md`, `# Unreleased\n\n${ENTRY('run-renamed')}`);
+      commit('feat!: rename run to start');
+      git('switch', '--quiet', '--create', 'child');
+      write('src/extra.js', 'more();\n');
+      commit('fix: follow the rename');
+      git('switch', '--quiet', 'main');
+      git('merge', '--quiet', '--squash', 'parent');
+      base = commit('feat!: rename run to start (#1)');
+      git('switch', '--quiet', 'child');
+      git('merge', '--quiet', '--no-edit', 'main');
+
+      expect(guard({}, { title: 'fix: follow the rename', body: '' })).toEqual({
+        recorded: [],
+        failures: [],
+      });
+    });
+  });
+
   it('asks nothing of a repository that excepts the convention', () => {
     write('src/main.js', 'start();\n');
     write(`${DIR}/unreleased.md`, '# wrong\n');

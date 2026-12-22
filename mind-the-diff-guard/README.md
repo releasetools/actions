@@ -35,7 +35,8 @@ request that breaks.
 
 A pull request is marked breaking by a `!` before the colon in its title, or
 by a `BREAKING CHANGE:` footer in its description. A squash merge lands those
-words as the commit. Either mark on a commit of the branch counts too.
+words as the commit. On a run with no pull request, where `base` names what to
+compare against, the guard reads the same marks from the commits since `base`.
 
 The marks are read as [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/),
 the way [`versions-guard`](../versions-guard/) reads them. A title with no
@@ -89,6 +90,10 @@ This checks one convention, `mind-the-diff`. Naming it under
 
 - A break that nobody marked. The guard reads the marks and never judges the
   diff.
+- A break marked only on a commit of a pull request. A stacked branch still
+  carries the breaking commit that its parent landed, so on a pull request the
+  title and the description decide. A repository that lands the commits of a
+  branch marks the break in the title too.
 - An entry in the wrong file. An entry added to the file of a released version
   satisfies the guard.
 - A renamed id. An entry whose id changed counts as a new entry.
