@@ -84,6 +84,25 @@ describe("an upgrade file's shape", () => {
     expect(entries[0]!.sections).toEqual(['Where', 'Detect', 'Change', 'Verify']);
   });
 
+  it('reads a heading with a long run of spaces before a lone CR in linear time', () => {
+    const text = `# 1.0.0\n\n## ${' '.repeat(200_000)}\rx\n\n${ENTRY('a')}`;
+
+    expect(parseUpgradeFile(text).entries.map((entry) => entry.id)).toContain('a');
+  });
+
+  it('takes a heading with no name for no heading', () => {
+    const text = `# 1.0.0\n\n##   \n\n${ENTRY('a')}`;
+
+    expect(parseUpgradeFile(text).entries.map((entry) => entry.id)).toEqual(['a']);
+  });
+
+  it('trims the spaces around a heading', () => {
+    const { title, entries } = parseUpgradeFile('#   1.0.0  \n\n##  a-b \t\n\nx\n\n###   Where  \n');
+
+    expect(title).toBe('1.0.0');
+    expect(entries).toEqual([{ id: 'a-b', summary: 'x', sections: ['Where'] }]);
+  });
+
   it('keeps a fence open until one at least as long closes it', () => {
     const text =
       '# 1.0.0\n\n## a\n\nx\n\n### Where\n\n````text\n```\n## inside\n```\n````\n\n### Detect\n\n### Change\n\n### Verify\n';

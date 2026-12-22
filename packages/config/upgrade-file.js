@@ -74,10 +74,12 @@ function parseUpgradeFile(text) {
       continue;
     }
 
-    const heading = /^(#{1,3}) +(.+?)\s*$/.exec(line);
-    if (heading) {
+    // No pattern with two runs of spaces around the name: a pull request
+    // writes this line, and such a pattern backtracks on a long run of them.
+    const level = /^#{1,3}(?= )/.exec(line)?.[0] ?? null;
+    const name = level === null ? '' : line.slice(level.length).trim();
+    if (name !== '') {
       summarising = false;
-      const [, level, name] = heading;
       if (level === '#' && title === null && entry === null) {
         title = name;
       } else if (level === '##') {
