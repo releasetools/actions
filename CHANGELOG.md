@@ -3,6 +3,12 @@
 What changed in each release of the actions in this repository, newest
 first.
 
+## 0.18.0 - 2026-12-29
+
+### Added
+
+The guards and `publish-tree` accept `allow_no_changes` under `release:` in `.releasetools.yaml`, and refuse a value other than `true` or `false`.
+
 ## 0.17.0 - 2026-12-22
 
 ### Added

@@ -3,6 +3,12 @@
 Newest first. Each version here is one npm published: `0.2.0` was written and
 never dispatched, so what it described shipped in `0.3.0`.
 
+## 0.13.0 - 2026-12-29
+
+### Added
+
+`settingsFrom` returns `release.allow_no_changes` from `.releasetools.yaml`, which says whether a release may hold no change since the previous one. It refuses a value other than `true` or `false`. `config adopt` lists the key among the commented ones.
+
 ## 0.12.0 - 2026-12-22
 
 ### Added

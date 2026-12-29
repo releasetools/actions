@@ -33,6 +33,8 @@ export interface Release {
   registry?: string;
   /** Who creates the release tag. Absent means a merge alone authorizes no tag. */
   release_tag_by?: ReleaseTagBy;
+  /** Whether a release may hold no change since the previous one. Absent means true, with a warning. */
+  allow_no_changes?: boolean;
 }
 
 /** What `.releasetools.yaml` declares, checked. */

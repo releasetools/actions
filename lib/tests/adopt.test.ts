@@ -267,6 +267,7 @@ describe('the published config CLI', () => {
     expect(text).toContain('# publish:');
     expect(text).toContain('# trigger:');
     expect(text).toContain('# registry:');
+    expect(text).toContain('# allow_no_changes:');
   });
 
   it('writes the release block where the repository has no workflows', () => {
