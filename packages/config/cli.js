@@ -150,6 +150,7 @@ function releaseBlock(root) {
     '  #          or [dispatch, tag] where a dispatch tags the release commit',
     '  # registry: a URL answering 404 for a version nobody has released,',
     '  #           with {version} where the version goes',
+    '  # allow_no_changes: false refuses a release that changes nothing',
   ];
 }
 

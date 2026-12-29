@@ -89,6 +89,12 @@ settingsFrom(fs.readFileSync('.releasetools.yaml', 'utf8')).release.release_tag_
 [conventions](https://github.com/releasetools/conventions/blob/main/FORMAT.md#release-tagging)
 say what each value allows.
 
+## Releases that change nothing
+
+`allow_no_changes`, under `release`, says whether a release may hold no change
+since the previous one. `settingsFrom` returns `true`, `false`, or `undefined`
+where it is unset, which means `true`. It refuses any other value.
+
 ## Adopt the conventions
 
 Run this from a Git working tree:
@@ -120,6 +126,7 @@ release:
   #          or [dispatch, tag] where a dispatch tags the release commit
   # registry: a URL answering 404 for a version nobody has released,
   #           with {version} where the version goes
+  # allow_no_changes: false refuses a release that changes nothing
 ```
 
 The command checks these filenames using the same version reader as the

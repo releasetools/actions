@@ -47,6 +47,22 @@ describe('project tag prefixes', () => {
   });
 });
 
+describe('allow_no_changes', () => {
+  const release = (text: string) => settingsFrom('release:\n' + text).release;
+
+  it('is absent where the file says nothing', () => {
+    expect(release('  branch: main')).not.toHaveProperty('allow_no_changes');
+  });
+
+  it.each([true, false])('reads %s', (value) => {
+    expect(release(`  allow_no_changes: ${value}`).allow_no_changes).toBe(value);
+  });
+
+  it.each(['never', '"false"', '0'])('refuses %s', (value) => {
+    expect(() => release(`  allow_no_changes: ${value}`)).toThrow(/release allow_no_changes must be true or false/);
+  });
+});
+
 describe('release_tag_by', () => {
   const release = (text: string) => settingsFrom('release:\n' + text).release;
 
